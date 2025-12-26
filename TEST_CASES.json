@@ -1,0 +1,220 @@
+{
+  "testCases": [
+    {
+      "name": "Balanced Workday",
+      "input": {
+        "tasks": [
+          {
+            "id": "1",
+            "text": "Write quarterly report",
+            "difficulty": "hard",
+            "deadline": "2025-01-15T17:00:00"
+          },
+          {
+            "id": "2",
+            "text": "Team standup meeting",
+            "difficulty": "easy",
+            "deadline": "2025-01-15T10:00:00"
+          },
+          {
+            "id": "3",
+            "text": "Review pull requests",
+            "difficulty": "medium"
+          },
+          {
+            "id": "4",
+            "text": "Respond to client emails",
+            "difficulty": "easy"
+          },
+          {
+            "id": "5",
+            "text": "Plan next sprint",
+            "difficulty": "medium"
+          }
+        ],
+        "energyLevel": "high",
+        "availableTime": 8
+      },
+      "expectedBehavior": "AI should prioritize standup (10AM deadline), then hard task (quarterly report) during high energy morning, distribute medium tasks in afternoon, save easy email task for evening."
+    },
+    {
+      "name": "Low Energy Day",
+      "input": {
+        "tasks": [
+          {
+            "id": "1",
+            "text": "Complete complex algorithm implementation",
+            "difficulty": "hard"
+          },
+          {
+            "id": "2",
+            "text": "Update documentation",
+            "difficulty": "easy"
+          },
+          {
+            "id": "3",
+            "text": "Test new feature",
+            "difficulty": "medium"
+          },
+          {
+            "id": "4",
+            "text": "Organize files",
+            "difficulty": "easy"
+          }
+        ],
+        "energyLevel": "low",
+        "availableTime": 6
+      },
+      "expectedBehavior": "AI should break down hard task into smaller steps, schedule easier tasks first to build momentum, include more frequent breaks, suggest techniques for maintaining focus with low energy."
+    },
+    {
+      "name": "Urgent Deadlines",
+      "input": {
+        "tasks": [
+          {
+            "id": "1",
+            "text": "Submit expense report",
+            "difficulty": "easy",
+            "deadline": "2025-01-15T12:00:00"
+          },
+          {
+            "id": "2",
+            "text": "Finish presentation slides",
+            "difficulty": "hard",
+            "deadline": "2025-01-15T14:00:00"
+          },
+          {
+            "id": "3",
+            "text": "Research competitors",
+            "difficulty": "medium"
+          },
+          {
+            "id": "4",
+            "text": "Schedule meetings",
+            "difficulty": "easy"
+          }
+        ],
+        "energyLevel": "medium",
+        "availableTime": 7
+      },
+      "expectedBehavior": "AI should prioritize tasks with nearest deadlines (expense report by noon, presentation by 2PM), ensure sufficient time allocated for hard deadline task, fit remaining tasks after critical deadlines are met."
+    },
+    {
+      "name": "Short Day",
+      "input": {
+        "tasks": [
+          {
+            "id": "1",
+            "text": "Code review session",
+            "difficulty": "medium"
+          },
+          {
+            "id": "2",
+            "text": "Fix critical bug",
+            "difficulty": "hard"
+          },
+          {
+            "id": "3",
+            "text": "Update project status",
+            "difficulty": "easy"
+          }
+        ],
+        "energyLevel": "high",
+        "availableTime": 4
+      },
+      "expectedBehavior": "AI should focus on most important tasks, possibly defer easy task if time is tight, ensure critical hard task gets adequate time, realistic about what can be accomplished in limited time."
+    },
+    {
+      "name": "Long Productive Day",
+      "input": {
+        "tasks": [
+          {
+            "id": "1",
+            "text": "Design new feature architecture",
+            "difficulty": "hard"
+          },
+          {
+            "id": "2",
+            "text": "Implement database migrations",
+            "difficulty": "hard"
+          },
+          {
+            "id": "3",
+            "text": "Write unit tests",
+            "difficulty": "medium"
+          },
+          {
+            "id": "4",
+            "text": "Update API documentation",
+            "difficulty": "medium"
+          },
+          {
+            "id": "5",
+            "text": "Refactor legacy code",
+            "difficulty": "hard"
+          },
+          {
+            "id": "6",
+            "text": "Team sync meeting",
+            "difficulty": "easy"
+          },
+          {
+            "id": "7",
+            "text": "Review design mockups",
+            "difficulty": "easy"
+          }
+        ],
+        "energyLevel": "high",
+        "availableTime": 12
+      },
+      "expectedBehavior": "AI should distribute tasks across all three periods, schedule hard tasks in morning when energy is highest, include adequate breaks, balance difficult and easy tasks to prevent burnout, realistic time allocations."
+    },
+    {
+      "name": "Personal Development Day",
+      "input": {
+        "tasks": [
+          {
+            "id": "1",
+            "text": "Learn new React patterns",
+            "difficulty": "medium"
+          },
+          {
+            "id": "2",
+            "text": "Exercise for 1 hour",
+            "difficulty": "medium"
+          },
+          {
+            "id": "3",
+            "text": "Read technical article",
+            "difficulty": "easy"
+          },
+          {
+            "id": "4",
+            "text": "Build side project feature",
+            "difficulty": "hard"
+          },
+          {
+            "id": "5",
+            "text": "Meditation",
+            "difficulty": "easy"
+          }
+        ],
+        "energyLevel": "medium",
+        "availableTime": 8
+      },
+      "expectedBehavior": "AI should create balanced schedule mixing learning and wellness, suggest breaks between intensive learning, optimize for sustainable personal growth, consider mental freshness for learning tasks."
+    }
+  ],
+  "notes": {
+    "testingStrategy": "Test each case by inputting the data through the UI and verifying the AI generates logical schedules that respect constraints.",
+    "validationPoints": [
+      "Deadlines are respected and prioritized",
+      "Task difficulty matches energy recommendations",
+      "Total scheduled time doesn't exceed available time",
+      "Breaks and buffer time are included",
+      "Tasks are distributed across appropriate time periods",
+      "Hard tasks are broken down when appropriate",
+      "Productivity tips are relevant and actionable"
+    ]
+  }
+}
