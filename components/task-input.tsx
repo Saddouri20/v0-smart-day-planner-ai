@@ -27,6 +27,7 @@ export function TaskInput() {
   const [energyLevel, setEnergyLevel] = useState<"low" | "medium" | "high">("medium")
   const [availableTime, setAvailableTime] = useState("8")
   const [isGenerating, setIsGenerating] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const addTask = () => {
     if (!currentTask.trim()) return
@@ -52,8 +53,10 @@ export function TaskInput() {
     if (tasks.length === 0) return
 
     setIsGenerating(true)
+    setError(null)
 
     try {
+      console.log("[v0] Sending tasks to API:", tasks)
       const response = await fetch("/api/generate-plan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -65,16 +68,20 @@ export function TaskInput() {
       })
 
       const data = await response.json()
+      console.log("[v0] API response:", data)
 
       if (response.ok) {
-        // Store the plan in sessionStorage and navigate
         sessionStorage.setItem("dailyPlan", JSON.stringify(data.plan))
+        console.log("[v0] Plan saved, navigating to /plan")
         router.push("/plan")
       } else {
-        console.error("Failed to generate plan:", data.error)
+        const errorMessage = data.error || "Failed to generate plan. Please try again."
+        console.error("[v0] API error:", errorMessage)
+        setError(errorMessage)
       }
     } catch (error) {
-      console.error("Error generating plan:", error)
+      console.error("[v0] Error generating plan:", error)
+      setError("Network error. Please check your connection and try again.")
     } finally {
       setIsGenerating(false)
     }
@@ -87,7 +94,13 @@ export function TaskInput() {
         <CardDescription>Add your tasks and we'll organize them perfectly for you</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* Task Input */}
+        {error && (
+          <div className="rounded-lg border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
+            <p className="font-medium">Error</p>
+            <p className="mt-1">{error}</p>
+          </div>
+        )}
+
         <div className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="task">Task</Label>
@@ -146,7 +159,6 @@ export function TaskInput() {
           </Button>
         </div>
 
-        {/* Task List */}
         {tasks.length > 0 && (
           <div className="space-y-2">
             <Label>Your Tasks ({tasks.length})</Label>
@@ -198,7 +210,6 @@ export function TaskInput() {
           </div>
         )}
 
-        {/* Energy Level */}
         <div className="space-y-2">
           <Label className="flex items-center gap-2">
             <Battery className="h-4 w-4 text-primary" />
@@ -230,7 +241,6 @@ export function TaskInput() {
           </RadioGroup>
         </div>
 
-        {/* Available Time */}
         <div className="space-y-2">
           <Label htmlFor="time" className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-primary" />
@@ -247,7 +257,6 @@ export function TaskInput() {
           />
         </div>
 
-        {/* Generate Button */}
         <Button
           size="lg"
           className="w-full text-lg"
